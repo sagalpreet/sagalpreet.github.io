@@ -70,8 +70,9 @@
 
 \section{\textbf{Education}}
 
-\cvitem{2026 -- 2029\\(tentative)}{\textbf{University of Oxford}, Oxford, United Kingdom\newline DPhil in Computer Science, OATML Group}
+\cvitem{Oct 2026 --\\Sep 2029\\(expected)}{\textbf{University of Oxford}, Oxford, United Kingdom\newline DPhil in Computer Science, OATML Group}
 \cvitem{}{Supervisor: Prof. Yarin Gal; funded by LASR}
+\cvitem{}{Research interests: \textbf{continual learning}, \textbf{recursive self-improvement}, reinforcement learning and post-training of LLMs}
 \vspace{1em}
 
 \cvitem{2019 -- 2023}{\textbf{Indian Institute of Technology Ropar (IIT Ropar)}, Punjab, India}
@@ -95,15 +96,15 @@
 \section{\textbf{Work Experience}}
 
 \cventry{Aug'26 -- Oct'26}{Proximal}{Member of Technical Staff}{Bengaluru}{Karnataka, India}{Focus: Reinforcement Learning; Long-Horizon Agentic Environments}
-\cvitem{}{\faAngleRight\ Built \textbf{long-horizon RL environments} for training and evaluating agents on multi-step, verifiable tasks}
+\cvitem{}{\faAngleRight\ Built \textbf{long-horizon RL environments} for training and evaluating agents on multi-turn, verifiable tasks, including hill-climbing ML research tasks}
 \vspace{1em}
 
 \cventry{Aug'24 -- Jul'26}{Google DeepMind}{Pre-Doctoral Researcher}{Bengaluru}{Karnataka, India}{Focus: Reinforcement Learning; Continual Learning; Domain Adaptation\\Advisors: Dr. Rishi Saket, Dr. Aravindan Raghuveer}
-\cvitem{}{\faAngleRight\ Designed RL algorithm with \textbf{convergence guarantee} and \textbf{sample complexity} for preventing mode collapse in multi-goal environments; conducted systematic training runs and checkpoint evaluations on multi-step coding environments; patent filed; presented demo at NeurIPS'25}
-\cvitem{}{\faAngleRight\ Engineered scalable, fully-verifiable \textbf{RL-driven curriculum generation} engine for training \textbf{Gemini Thinking} models; designed verifiable reward functions and training signal pipelines; contributed 38\% weighted data; $>$10\% improvement on Math and NL Reasoning}
-\cvitem{}{\faAngleRight\ Investigated \textbf{reward hacking} phenomena and conducted trajectory-level analysis in multi-step RL settings; systematic evaluations across training checkpoints to characterize emergent failure modes}
+\cvitem{}{\faAngleRight\ Designed RL algorithm with \textbf{convergence guarantee} and \textbf{sample complexity} for preventing mode collapse in multi-goal environments; conducted systematic training runs and checkpoint evaluations on multi-turn agentic coding environments; patent filed; presented demo at NeurIPS'25}
+\cvitem{}{\faAngleRight\ Engineered scalable, fully-verifiable \textbf{RL-driven curriculum generation} engine for training \textbf{Gemini Thinking} models; designed verifiable reward functions and training signal pipelines; contributed 38\% weighted data; $>$10 pp improvement on Math and NL Reasoning}
+\cvitem{}{\faAngleRight\ Investigated \textbf{reward hacking} phenomena and conducted trajectory-level analysis in multi-turn agentic RL settings; systematic evaluations across training checkpoints to characterize emergent failure modes}
 \cvitem{}{\faAngleRight\ Proposed novel objective for \textbf{domain adaptation} to weakly supervised target domain with label proportions; derived \textbf{generalization bounds}; \textbf{SOTA} on public benchmarks; multi-million dollar impact on Google Ads}
-\cvitem{}{\faAngleRight\ Designed \textbf{continual learning} system via active retrieval in LLM-based agents for persistent non-parametric memory and compounded lifelong improvement}
+\cvitem{}{\faAngleRight\ Contributed to Google DeepMind's \textbf{continual learning} and \textbf{recursive self-improvement} efforts}
 \vspace{1em}
 
 \cventry{Jun'23 -- Aug'24}{Oracle AI}{Member of Technical Staff}{Bengaluru}{Karnataka, India}{Focus: Text-to-Speech; Transformers; Distributed Training; Backend Engineering\\Manager: Phanindra Mankale}
@@ -145,7 +146,7 @@
 
 \section{\textbf{Publications}}
 
-\cvitem{RLC 2026\\(Oral)}{\textbf{Sagalpreet Singh}, Rishi Saket, Aravindan Raghuveer. 2026. \ul{Dense and Diverse Goal Coverage in Reinforcement Learning}.}
+\cvitem{RLC 2026\\(Oral)}{\textbf{Sagalpreet Singh}, Rishi Saket, Aravindan Raghuveer. 2026. \ul{Dense and Diverse Goal Coverage in Multi Goal Reinforcement Learning}. \href{https://arxiv.org/abs/2510.25311}{[Paper]} \href{https://github.com/google-deepmind/ddgc}{[Code]}}
 \vspace{1em}
 
 \cvitem{UAI 2025}{\textbf{Sagalpreet Singh}, Navodita Sharma, Shreyas Havaldar, Rishi Saket, Aravindan Raghuveer. 2025. \ul{Learning from Label Proportions and Covariate-shifted Instances}. Proceedings of the Forty-first Conference on Uncertainty in Artificial Intelligence, PMLR 286:3920-3938, 2025.}
@@ -156,15 +157,17 @@
 
 \section{\textbf{Patents}}
 
-\cvitem{2025}{\textbf{Sagalpreet Singh}, Rishi Saket, Aravindan Raghuveer. Dense and Diverse Goal Coverage in Reinforcement Learning. (Filed)}
+\cvitem{2025}{\textbf{Sagalpreet Singh}, Rishi Saket, Aravindan Raghuveer. Dense and Diverse Goal Coverage in Multi Goal Reinforcement Learning. (Filed)}
 \vspace{1em}
 
 \section{\textbf{Talks and Demos}}
 
-\cventry{Aug 2026}{Dense and Diverse Goal Coverage in Reinforcement Learning}{RLC 2026 (Oral)}{Montreal}{}{}
+\cventry{Nov 2026}{Recursive Self-Improvement}{OATML group talk}{University of Oxford}{}{}
+\vspace{1em}
+\cventry{Aug 2026}{Dense and Diverse Goal Coverage in Multi Goal Reinforcement Learning}{RLC 2026 (Oral)}{Montreal}{\href{https://sagalpreet.github.io/assets/ddgc_slides.pdf}{[Slides]}}{}
 \vspace{1em}
 
-\cventry{Dec 2025}{Dense and Diverse Goal Coverage in Reinforcement Learning}{Google DeepMind Booth}{NeurIPS 2025}{San Diego}{}
+\cventry{Dec 2025}{Dense and Diverse Goal Coverage in Multi Goal Reinforcement Learning}{Google DeepMind Booth}{NeurIPS 2025}{San Diego}{\href{https://sagalpreet.github.io/assets/ddgc_poster.pdf}{[Poster]}}
 \vspace{1em}
 
 \cventry{Dec 2024}{Learning from Label Proportions and Covariate-shifted Instances}{Chaupal, Google DeepMind}{Bengaluru}{}{}
@@ -181,7 +184,7 @@
 
 \cvitem{2025}{\textbf{Verifiable Problem Generation for Gemini Thinking}}
 \cvitem{}{\faAngleRight\ Engineered scalable, fully-verifiable \textbf{RL-driven curriculum generation} engine for training Gemini Thinking models; designed verifiable reward functions and training signal pipelines for mathematical and logical reasoning tasks.}
-\cvitem{}{\faAngleRight\ Contributed 38\% weighted data in the Gemini thinking data revision leading to $>$10\% improvement on downstream tasks like Math and NL Reasoning.}
+\cvitem{}{\faAngleRight\ Contributed 38\% weighted data in the Gemini thinking data revision leading to $>$10 pp improvement on downstream tasks like Math and NL Reasoning.}
 \vspace{0.5em}
 
 \cvitem{2026}{\textbf{Long-Horizon RL for Filesystem Exploration and Navigation}}
@@ -190,9 +193,6 @@
 \cvitem{}{\faAngleRight\ In collaboration with Code Strike and Recursive Self-Improvement teams.}
 \vspace{0.5em}
 
-\cvitem{2026}{\textbf{Active Retrieval for Continual Learning in Agents}}
-\cvitem{}{\faAngleRight\ Enabling continual learning via active retrieval in LLM-based agents to have persistent non-parametric memory that leads to compounded and lifelong improvement through experience.}
-\vspace{0.5em}
 
 \cvitem{2025}{\textbf{Hybrid LLP for Ad Conversion Modeling}}
 \cvitem{}{\faAngleRight\ Proposed novel objective function for domain adaptation to weakly supervised target domain consisting of aggregated data with label proportions.}
@@ -238,7 +238,7 @@ and documentation.}
 \cvitem{\faBuilding}{\textbf{Google DeepMind}}
 \vspace{0.5em}
 
-\cvitem{2026}{\textbf{Dense and Diverse Goal Coverage in Reinforcement Learning}}
+\cvitem{2026}{\textbf{Dense and Diverse Goal Coverage in Multi Goal Reinforcement Learning} \href{https://github.com/google-deepmind/ddgc}{[Code]}}
 \cvitem{}{\faAngleRight\ Designed RL algorithm with convergence guarantee and sample complexity for preventing mode collapse in multi-goal environments.}
 \cvitem{}{\faAngleRight\ Open sourced Jax based implementation of our algorithm, baseline algorithms as well as adaptation of Brax environments to multi-goal setup.}
 \vspace{0.5em}
@@ -330,7 +330,8 @@ and documentation.}
 
 \cvitem{Reviewer}{2025: ACL-ARR (May)}
 \cvitem{}{2026: AISTATS, ICML, UAI, NeurIPS.}
-\cvitem{Teaching}{2023: Deep Learning, Guvi.}
+\cvitem{Teaching}{2026: Scientific Computing classes, University of Oxford.}
+\cvitem{}{2023: Deep Learning, Guvi.}
 \cvitem{}{2022: Algorithms and Data Structures, Coding Club, IIT Ropar.}
 \cvitem{Senior Member}{2023: Inter IIT Tech Contingent, IIT Ropar.}
 \cvitem{Representative}{2022: Computer Science and Engineering (Batch of 2019-23), IIT Ropar.}
