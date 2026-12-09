@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="en-US">
 
 <head>
   <meta charset="utf-8">
@@ -19,6 +19,9 @@
   <link rel="preload" href="/assets/fonts/inter-var.woff" as="font" type="font/woff" crossorigin>
   <link rel="stylesheet" href="/assets/css/site.css">
   <link rel="stylesheet" href="/assets/css/app.css">
+  <!-- EN-US / EN-GB switch: before the page renders, so British readers see no flash -->
+  <link rel="stylesheet" href="/assets/locale/locale.css">
+  <script src="/assets/locale/locale.js"></script>
   <style>
     .intro { max-width: 40rem; margin-bottom: var(--sp-7); }
     .intro h1 { font-size: var(--fs-3xl); letter-spacing: -0.035em; margin-bottom: var(--sp-3); }
@@ -69,6 +72,7 @@
         <a class="site-bar__link" href="/projects/" aria-current="page">Utilities</a>
         <a class="site-bar__link" href="/travel.html">Travel</a>
       </nav>
+      <div data-locale-switch></div>
     </div>
   </header>
 

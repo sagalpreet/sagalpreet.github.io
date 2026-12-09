@@ -1,0 +1,122 @@
+/* locale.css — the EN-US / EN-GB switch; behaviour in locale.js.
+   Light only, like the rest of the site (dark mode was removed site-wide).
+   Colours are the site's own: --color-menu-ink #002147, --color-link-hover
+   #1f62cc, --color-border #e5e7eb, --color-muted #888. */
+
+/* A British reader's page stays hidden until it is converted (at most 1.5 s). */
+html.lc-pending body { visibility: hidden; }
+
+.lc {
+  position: relative;
+  display: inline-flex;
+  flex: none;
+  font-family: inherit;
+  line-height: 1;
+}
+
+.lc-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35rem;
+  margin: 0;
+  padding: 0.3rem 0.45rem;
+  min-height: 28px;
+  border: 1px solid #e5e7eb;
+  border-radius: 6px;
+  background: #fff;
+  color: #002147;
+  font: inherit;
+  font-size: 0.72rem;
+  font-weight: 400;
+  letter-spacing: 0.04em;
+  line-height: 1;
+  cursor: pointer;
+  transition: border-color 0.2s, color 0.2s;
+}
+.lc-btn:hover { border-color: #c9ced6; color: #1f62cc; }
+.lc-btn:focus { outline: none; }
+.lc-btn:focus-visible { outline: 2px solid #1f62cc; outline-offset: 2px; }
+.lc-btn[aria-expanded='true'] { border-color: #c9ced6; }
+
+.lc-chev { width: 8px; height: 5px; color: #888; flex: none; }
+
+.lc-flag {
+  display: inline-block;
+  width: 18px;
+  height: 12px;
+  flex: none;
+  border-radius: 2px;
+  background: center / cover no-repeat;
+  box-shadow: inset 0 0 0 1px rgba(0, 0, 0, 0.14);
+}
+/* Inline SVG, not emoji: Windows draws flag emoji as two letters. */
+.lc-flag--us { background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 247 130'%3E%3Crect width='247' height='130' fill='%23fff'/%3E%3Cpath d='M0 0h247v10H0zm0 20h247v10H0zm0 20h247v10H0zm0 20h247v10H0zm0 20h247v10H0zm0 20h247v10H0zm0 20h247v10H0z' fill='%23b22234'/%3E%3Crect width='98.8' height='70' fill='%233c3b6e'/%3E%3Cg fill='%23fff'%3E%3Ccircle cx='16' cy='12' r='4'/%3E%3Ccircle cx='49' cy='12' r='4'/%3E%3Ccircle cx='82' cy='12' r='4'/%3E%3Ccircle cx='32' cy='35' r='4'/%3E%3Ccircle cx='66' cy='35' r='4'/%3E%3Ccircle cx='16' cy='58' r='4'/%3E%3Ccircle cx='49' cy='58' r='4'/%3E%3Ccircle cx='82' cy='58' r='4'/%3E%3C/g%3E%3C/svg%3E"); }
+.lc-flag--gb { background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 60 30'%3E%3CclipPath id='t'%3E%3Cpath d='M30 15h30v15zv15H0zH0V0zV0h30z'/%3E%3C/clipPath%3E%3Cpath d='M0 0v30h60V0z' fill='%23012169'/%3E%3Cpath d='M0 0l60 30m0-30L0 30' stroke='%23fff' stroke-width='6'/%3E%3Cpath d='M0 0l60 30m0-30L0 30' clip-path='url(%23t)' stroke='%23c8102e' stroke-width='4'/%3E%3Cpath d='M30 0v30M0 15h60' stroke='%23fff' stroke-width='10'/%3E%3Cpath d='M30 0v30M0 15h60' stroke='%23c8102e' stroke-width='6'/%3E%3C/svg%3E"); }
+
+.lc-menu {
+  position: absolute;
+  top: calc(100% + 4px);
+  right: 0;
+  z-index: 1000;
+  margin: 0;
+  padding: 4px;
+  list-style: none;
+  min-width: 12rem;
+  background: #fff;
+  border: 1px solid #e5e7eb;
+  border-radius: 6px;
+  box-shadow: 0 6px 20px rgba(0, 0, 0, 0.08);
+  text-align: left;
+}
+.lc-menu:focus { outline: none; }
+
+.lc-opt {
+  display: flex;
+  align-items: center;
+  gap: 0.55rem;
+  margin: 0;
+  padding: 0.5rem 0.6rem;
+  border-radius: 4px;
+  font-size: 0.8rem;
+  line-height: 1.2;
+  white-space: nowrap;
+  cursor: pointer;
+}
+.lc-opt .lc-code { color: #002147; font-weight: 400; letter-spacing: 0.04em; min-width: 3.3em; }
+.lc-opt .lc-name { color: #888; font-weight: 300; }
+.lc-opt.is-active { background: #f1f4f8; }
+.lc-menu:focus-visible .lc-opt.is-active { box-shadow: inset 0 0 0 2px #1f62cc; }
+.lc-opt[aria-selected='true']::after {
+  content: '';
+  flex: none;
+  margin-left: auto;
+  width: 9px;
+  height: 5px;
+  border-left: 1.5px solid #1f62cc;
+  border-bottom: 1.5px solid #1f62cc;
+  transform: translateY(-2px) rotate(-45deg);
+}
+
+/* ── Where it sits ─────────────────────────────────────────────────── */
+
+/* Home page: top right corner, scrolls away with the page. */
+.lc-corner { position: absolute; top: 12px; right: 16px; z-index: 50; }
+
+/* Blog, travel and utilities: the end of the top bar. */
+.nav-inner > .lc,
+.site-bar__inner > .lc { margin-left: -0.25rem; }
+
+/* Phones: the bar is full, so there the button shows the flag and "US" / "GB"
+   (its accessible name still says which). The home page keeps the full label. */
+@media (max-width: 34rem) {
+  .nav-inner > .lc .lc-btn,
+  .site-bar__inner > .lc .lc-btn { padding: 0.3rem 0.35rem; gap: 0.3rem; }
+  .nav-inner > .lc .lc-btn .lc-en,
+  .nav-inner > .lc .lc-btn .lc-chev,
+  .site-bar__inner > .lc .lc-btn .lc-en,
+  .site-bar__inner > .lc .lc-btn .lc-chev { display: none; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .lc-btn { transition: none; }
+}

@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="en-US">
 
 <head>
   <meta charset="utf-8">
@@ -29,6 +29,10 @@
 
   <!-- Font Awesome (matches main site) -->
   <link rel="stylesheet" href="assets/vendor/fontawesome/css/all.min.css">
+
+  <!-- EN-US / EN-GB switch: before the page renders, so British readers see no flash -->
+  <link rel="stylesheet" href="assets/locale/locale.css">
+  <script src="assets/locale/locale.js"></script>
 
   <style>
     :root {
@@ -510,6 +514,7 @@
         <a class="bar-link" href="projects/">Utilities</a>
         <a class="bar-link" href="travel.html" aria-current="page">Travel</a>
       </nav>
+      <div data-locale-switch></div>
     </div>
   </header>
 

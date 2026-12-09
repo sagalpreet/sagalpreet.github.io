@@ -29,15 +29,18 @@ exception and pull their libraries from a CDN.
 │   ├── fonts/              self-hosted, subset, with licences
 │   ├── vendor/             marked · highlight.js · KaTeX · Bootstrap · jQuery
 │   │                       · Popper · Font Awesome
+│   ├── locale/             the EN-US / EN-GB switch: locale.js · locale.css
+│   │                       · us-gb.json (the word list, shared with the CV)
 │   ├── world.svg           country outlines for the map — generated
-│   └── *.pdf               CV, résumé, posters and slides
+│   └── *.pdf               CV, résumé (US and -GB), posters and slides
 ├── css/ · fonts/           Academicons, used by the home page and blog
 ├── images/                 photo, logos, publication thumbnails, icon sources
 ├── cv/                     LaTeX source for the CV and résumé, plus a
 │                           vendored moderncv — see below
 ├── tools/
 │   ├── build_blog.py       regenerates feed.xml
-│   ├── build_cv.sh         compiles cv/ into assets/*.pdf
+│   ├── build_cv.sh         compiles cv/ into assets/*.pdf, US and GB
+│   ├── to_gb.py            British-spelling copy of a .tex, for build_cv.sh
 │   ├── build_travel.py     regenerates trips/index.json
 │   └── build_worldmap.py   regenerates assets/world.svg (run once)
 └── d3/ · nextprot/ · javascript/ · javascripts/
@@ -271,16 +274,76 @@ than ~20 screen pixels into a counted badge that splits as you zoom in.
 
 ---
 
+## American and British spelling
+
+The site is written in American spelling, and that is the only copy. The
+dropdown at the top of each page (flag, then EN-US or EN-GB) switches to a
+British view made in the browser from the same text; the choice is remembered
+in `localStorage` and sets `<html lang>`.
+
+| File | What it does |
+|:--|:--|
+| `assets/locale/us-gb.json` | the word list: `words` (American → British, whole words), `lowercase_only`, `exceptions` |
+| `assets/locale/locale.js` | the dropdown and the conversion |
+| `assets/locale/locale.css` | the dropdown's look, and where it sits on each page |
+
+In EN-GB mode the script rewrites text nodes and the `title`, `alt`,
+`aria-label` and `placeholder` attributes, keeping every original so that
+EN-US puts back exactly what was there. It never touches URLs, `code`/`pre`/
+`kbd`, scripts, styles, form values, maths, class or id names, or anything
+inside `translate="no"`. Links to `Sagalpreet-CV.pdf` and
+`Sagalpreet-Resume.pdf` point to their `-GB` copies. Content that `blog.js` and
+`travel.js` render later is converted as it appears (a `MutationObserver`), so
+a new post or trip needs nothing extra.
+
+**Adding a page:** in `<head>`, without `defer`,
+
+```html
+<link rel="stylesheet" href="assets/locale/locale.css">
+<script src="assets/locale/locale.js"></script>
+```
+
+and an empty `<div data-locale-switch></div>` where the dropdown goes (the end
+of the top bar; the home page uses `class="lc-corner"` for the top right). The
+four pages that have it: `index.html`, `blog.html`, `travel.html`,
+`projects/index.html`. The tool pages under `projects/*/` do not: they share no
+script, and some show the user's own content (a PDF's text), which must not be
+rewritten.
+
+**The word list** is a curated list of whole words, not suffix rules, so
+`size`, `prize`, `citizen` or `horizon` can never change. When you write a new
+American spelling the list lacks, add it (lowercase, every form you use:
+`organize`, `organized`, `organizing`…). Words in `lowercase_only` change only
+when written in lowercase, because capitalised they are usually part of a name
+(*Kennedy Center*, *Labor Day*, *Gray code*). `exceptions` holds names and exact
+titles — paper titles, other people's essays — which are left as written
+wherever they occur. `program` is deliberately absent: a computer program is a
+program in British English too. Spelling only: dates (*September 15, 2026*) and
+vocabulary (*math*) stay as written.
+
+---
+
 ## Updating the CV and résumé
 
 `assets/Sagalpreet-CV.pdf` and `assets/Sagalpreet-Resume.pdf` are built from
-LaTeX in `cv/`, not edited as PDFs. GitHub Pages does not run LaTeX, so the
+LaTeX in `cv/`, not edited as PDFs, and so are their British copies
+`assets/Sagalpreet-CV-GB.pdf` and `assets/Sagalpreet-Resume-GB.pdf`. GitHub Pages does not run LaTeX, so the
 built PDFs are committed alongside their source. Edit the `.tex`, then:
 
 ```sh
 ./tools/build_cv.sh            # both
 ./tools/build_cv.sh resume     # just one
 ```
+
+`cv/cv.tex` and `cv/resume.tex` stay the only sources, in American spelling.
+For each, the script also runs `tools/to_gb.py`, which writes a British copy to
+`cv/.build/<name>-gb.tex` using the same word list as the site, and compiles
+that into the `-GB` PDF. It changes prose only — commands, environment names
+(`center`, `itemize`), colour definitions, `\href` targets, comments, maths and
+the exceptions stay as written — and prints each replacement, so check that
+line after editing the CV. The one non-spelling change: the British résumé's
+"Extended CV" link points to the British CV. Rebuild after editing the word
+list, too.
 
 Two things are load-bearing, and both are handled by the script:
 
@@ -292,7 +355,7 @@ Two things are load-bearing, and both are handled by the script:
   file's own mtime, so an unchanged source rebuilds byte-identically.
 
 Aux files land in `cv/.build/`, which is gitignored. The résumé is deliberately
-held to **one page**; check `pdfinfo` after editing it.
+held to **one page** in both spellings; check `pdfinfo` after editing it.
 
 Inside `\cvitem`, the hint column accepts `\\` but the content column does not —
 it is interpolated inside braces, so `\\` reads as the tabular row break and the

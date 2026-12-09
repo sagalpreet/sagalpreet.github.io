@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="en-US">
 
 <head>
 
@@ -54,11 +54,15 @@
 
 	<!-- <link href="https://fonts.googleapis.com/css2?family=Barlow:wght@300;400&display=swap" rel="stylesheet"> -->
 	<!-- <link href="https://fonts.googleapis.com/css2?family=Roboto:wght@300;400;700&amp;display=swap" rel="stylesheet"> -->
+	<!-- EN-US / EN-GB switch: before the page renders, so British readers see no flash -->
+	<link rel="stylesheet" href="assets/locale/locale.css">
+	<script src="assets/locale/locale.js"></script>
 	<link rel="alternate" type="application/rss+xml" title="Sagalpreet Singh — Blog" href="feed.xml">
 	<title>Sagalpreet Singh</title>
 </head>
 
 <body>
+	<div class="lc-corner" data-locale-switch></div>
 	<div class="container pt-4 allstuffp">
 
 		<div class="row pt-4 allstuff">

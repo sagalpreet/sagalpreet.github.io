@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="en-US">
 
 <head>
   <!-- Google Analytics -->
@@ -39,6 +39,10 @@
 
   <!-- Bootstrap CSS (matches main site) -->
   <link rel="stylesheet" href="assets/vendor/bootstrap/bootstrap.min.css">
+
+  <!-- EN-US / EN-GB switch: before the page renders, so British readers see no flash -->
+  <link rel="stylesheet" href="assets/locale/locale.css">
+  <script src="assets/locale/locale.js"></script>
 
   <!-- ── KaTeX (Math Rendering) ─────────────────────────────────────────── -->
   <link rel="stylesheet" href="assets/vendor/katex/katex.min.css">
@@ -484,6 +488,7 @@
         <a class="bar-link" href="projects/">Utilities</a>
         <a class="bar-link" href="travel.html">Travel</a>
       </nav>
+      <div data-locale-switch></div>
     </div>
   </header>
 
